@@ -1,5 +1,12 @@
-# AI Transformation Leader — Learning Tracker
+# AI Leader Academy
 
-An 8-week learning path with course links (free and paid labelled), 20 lessons written by Claude, and a progress tracker saved in your browser.
+A gamified, installable course app for becoming an AI transformation leader.
 
-Live site: https://prasadsawant21-lab.github.io/ai-learning-dashboard/
+- 6 chapters, 25 lessons written by Claude: 20 core lessons plus 5 technical theory lessons
+- 16 hand-picked YouTube explainers (3Blue1Brown, Andrej Karpathy, IBM Technology, Andrew Ng, freeCodeCamp, Programming with Mosh)
+- 75 practice questions, flashcards and a boss quiz per chapter
+- XP, 7 levels, streaks, chapter badges and milestone badges
+- Every external course linked and labelled Free, Free to audit, or Paid
+- Works offline and installs to an Android home screen (Chrome → Add to Home screen)
+
+Live: https://prasadsawant21-lab.github.io/ai-learning-dashboard/

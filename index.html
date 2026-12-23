@@ -2,234 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Transformation Leader — Learning Tracker</title>
-<style>
-  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--text:#e8eaf0;--muted:#9aa3b2;--accent:#7aa2ff;--done:#3ccf91}
-  @media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--card:#fff;--line:#e3e6eb;--text:#161a22;--muted:#5b6474;--accent:#2f5bd3;--done:#1a9f66}}
-  *{box-sizing:border-box}
-  body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
-  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
-  h1{font-size:24px;margin:0 0 4px}
-  .sub{color:var(--muted);margin:0 0 20px}
-  .overall{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:20px}
-  .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  .big{font-size:28px;font-weight:700}
-  .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
-  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-  .phases{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-  .chip{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
-  .chip.full{border-color:var(--done);color:var(--done)}
-  section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
-  section>header{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  section>header h2{font-size:16px;margin:0}
-  section>header .meta{color:var(--muted);font-size:13px;white-space:nowrap}
-  .body{padding:0 16px 14px;border-top:1px solid var(--line)}
-  section.closed .body{display:none}
-  .goal{color:var(--muted);margin:12px 0 6px}
-  .concepts{font-size:13px;color:var(--muted);margin:0 0 8px}
-  label.item{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
-  label.item:last-child{border-bottom:0}
-  label.item input{margin-top:4px;width:18px;height:18px;accent-color:var(--done);flex:none}
-  .it-title{font-weight:600}
-  .it-title a{color:var(--accent);text-decoration:none}
-  .it-title a:hover{text-decoration:underline}
-  .it-note{color:var(--muted);font-size:13px}
-  .tag{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:1px}
-  input:checked ~ div .it-title{opacity:.55;text-decoration:line-through}
-  .foot{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:20px;flex-wrap:wrap;gap:8px}
-  button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
-  .cost{font-size:11px;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:1px;font-weight:600}
-  .cost.free{color:var(--done);border:1px solid var(--done)}
-  .cost.audit{color:var(--accent);border:1px solid var(--accent)}
-  .cost.paid{color:#e0913a;border:1px solid #e0913a}
-  .tag.lesson{border-color:var(--accent);color:var(--accent)}
-  .legend{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:-8px 0 18px}
-  .legend .cost{margin-left:0}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
-  .modal.show{display:flex}
-  .sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:720px;width:100%;max-height:92vh;display:flex;flex-direction:column}
-  .m-head{display:flex;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
-  .m-title{font-weight:700;font-size:17px}
-  .m-scroll{overflow:auto;padding:4px 18px 8px}
-  .m-body h4{margin:18px 0 6px;font-size:15px}
-  .m-body p,.m-body li{line-height:1.6}
-  .m-body blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(122,162,255,.08);border-radius:6px}
-  .m-body pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:13px}
-  .m-body code{font-size:13px}
-  .m-body details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}
-  .m-body summary{cursor:pointer;font-weight:600}
-  .m-foot{padding:12px 18px;border-top:1px solid var(--line);text-align:right}
-  button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Leader Academy</title>
+<meta name="theme-color" content="#0f1220">
+<meta name="description" content="Gamified course: become an AI transformation leader.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <h1>AI Transformation Leader — Learning Tracker</h1>
-  <p class="sub">8 weeks · about 4–5 hours a week · read Claude’s lesson first, then take the course. Progress is saved in this browser.</p>
-  <div class="legend"><span class="cost free">Free</span><span class="cost audit">Free to audit</span> = watch free, certificate paid · <span class="cost paid">Paid</span></div>
-
-  <div class="overall">
-    <div class="row"><div><div class="big" id="pct">0%</div><div class="sub" style="margin:0" id="count">0 of 0 done</div></div><div class="sub" style="margin:0" id="next"></div></div>
-    <div class="bar"><i id="barfill"></i></div>
-    <div class="phases" id="chips"></div>
-  </div>
-
-  <div id="list"></div>
-
-  <div class="foot">
-    <span>Built from the AI Transformation Leader learning path doc.</span>
-    <button id="reset">Reset progress</button>
-  </div>
-</div>
-
-<div id="modal" class="modal" role="dialog" aria-modal="true">
-  <div class="sheet">
-    <div class="m-head"><div><div id="m-title" class="m-title"></div><div id="m-meta" class="it-note"></div></div><button id="m-close" aria-label="Close">✕</button></div>
-    <div id="m-scroll" class="m-scroll"><div id="m-body" class="m-body"></div></div>
-    <div class="m-foot"><button id="m-done" class="primary"></button></div>
-  </div>
-</div>
+<header class="top">
+  <button class="back" id="back" aria-label="Back" hidden>‹</button>
+  <div class="brand" id="brand">AI Leader Academy</div>
+  <div class="stats"><span id="streak" title="Day streak">🔥 0</span><span id="xp" title="Total XP">⭐ 0</span></div>
+</header>
+<main id="view"></main>
+<nav class="tabs">
+  <a href="#home" data-tab="home"><span>🗺️</span>Path</a>
+  <a href="#badges" data-tab="badges"><span>🏅</span>Badges</a>
+  <a href="#me" data-tab="me"><span>👤</span>Profile</a>
+</nav>
+<div id="toast" class="toast"></div>
+<div id="overlay" class="overlay"><div class="pop" id="pop"></div></div>
 <script src="lessons.js"></script>
-<script>
-const PHASES = [
- {id:"p1", title:"Weeks 1–2 · How LLMs work",
-  goal:"Explain in plain words what an LLM is, what it can and can't do, and what drives its cost.",
-  concepts:"Tokens · context window · temperature · hallucination · knowledge cutoff · prompting · model choice",
-  items:[
-   {lesson:"l1"},{lesson:"l2"},{lesson:"l3"},{lesson:"l4"},
-   {t:"Generative AI for Everyone", u:"https://www.coursera.org/learn/generative-ai-for-everyone", n:"Andrew Ng, Coursera · about 6 hours", tag:"Course", cost:"Free to audit"},
-   {t:"AI Fluency: Framework & Foundations", u:"https://anthropic.skilljar.com/ai-fluency-framework-foundations", n:"Anthropic Academy · certificate included · 3–4 hours", tag:"Course", cost:"Free"},
-   {t:"Write a one-page “AI explained for our clients” note", n:"Tokens, hallucination and cost, in your own words", tag:"Exercise"}
-  ]},
- {id:"p2", title:"Weeks 3–4 · Embeddings, vector DBs, RAG, memory",
-  goal:"Understand how a company's own data gets into an AI system, and when a custom model is worth it (almost never).",
-  concepts:"Embeddings · vector database · RAG · short- vs long-term memory · prompting → RAG → tools → fine-tuning",
-  items:[
-   {lesson:"l5"},{lesson:"l6"},{lesson:"l7"},{lesson:"l8"},
-   {t:"Vector Databases: from Embeddings to Applications", u:"https://www.deeplearning.ai/short-courses/vector-databases-embeddings-applications/", n:"DeepLearning.AI × Weaviate · about 1 hour", tag:"Course", cost:"Free"},
-   {t:"LangChain: Chat with Your Data", u:"https://www.deeplearning.ai/short-courses/langchain-chat-with-your-data/", n:"The full RAG pipeline · about 1 hour", tag:"Course", cost:"Free"},
-   {t:"Finetuning Large Language Models (first 2 lessons)", u:"https://www.deeplearning.ai/short-courses/finetuning-large-language-models/", n:"“Why finetune” and “Where finetuning fits in”", tag:"Course", cost:"Free"},
-   {t:"Long-Term Agentic Memory With LangGraph", u:"https://www.deeplearning.ai/short-courses/long-term-agentic-memory-with-langgraph/", n:"How agents remember across sessions", tag:"Optional", cost:"Free"},
-   {t:"Draw a RAG diagram for a real estate client", n:"Brochures, price lists and FAQs go in; a WhatsApp lead bot answers", tag:"Exercise"}
-  ]},
- {id:"p3", title:"Weeks 5–6 · Agents, tool use, MCP",
-  goal:"Explain how AI moves from answering to doing work, and what makes that safe enough for a company.",
-  concepts:"Tool use · agents · reflection, planning, multi-agent · MCP · human approvals · guardrails",
-  items:[
-   {lesson:"l9"},{lesson:"l10"},{lesson:"l11"},{lesson:"l12"},
-   {t:"Agentic AI", u:"https://www.deeplearning.ai/courses/agentic-ai/", n:"Andrew Ng · watch the videos, skip the labs · Module 1 matters most", tag:"Course", cost:"Free to audit"},
-   {t:"Introduction to Model Context Protocol (opening lessons)", u:"https://anthropic.skilljar.com/introduction-to-model-context-protocol", n:"Anthropic Academy · “Introducing MCP” and “MCP clients” only", tag:"Course", cost:"Free"},
-   {t:"Governing AI Agents", u:"https://www.deeplearning.ai/short-courses/governing-ai-agents/", n:"Lifecycle, risk, security, observability · about 1.5 hours", tag:"Course", cost:"Free"},
-   {t:"Map Atlas onto the agent patterns", n:"Who plans, who uses tools, where a human approves → first case-study slide", tag:"Exercise"}
-  ]},
- {id:"p4", title:"Weeks 7–8 · Enterprise concerns + demo",
-  goal:"Answer what a CTO, CIO or CFO will ask, and walk away with a working demo.",
-  concepts:"Evals · data privacy & security · cost & latency · build vs buy vs partner · ROI · pilots",
-  items:[
-   {lesson:"l13"},{lesson:"l14"},{lesson:"l15"},{lesson:"l16"},
-   {t:"Evaluating AI Agents (first lessons)", u:"https://www.deeplearning.ai/short-courses/evaluating-ai-agents/", n:"How evaluating AI differs from software testing", tag:"Course", cost:"Free"},
-   {t:"Re-watch “Cost intuition” and “Lifecycle of a gen AI project”", u:"https://www.coursera.org/learn/generative-ai-for-everyone", n:"Week 2 of Generative AI for Everyone", tag:"Course", cost:"Free to audit"},
-   {t:"Build a no-code RAG demo in a Claude Project", u:"https://support.claude.com/en/articles/9519177-add-content-to-projects", n:"Upload a project's brochure, payment plan and FAQs; add sales-advisor instructions", tag:"Project", cost:"Free"},
-   {t:"Test it with 20 real buyer questions", n:"Right, wrong or made up — that list is your first eval", tag:"Project"},
-   {t:"Write a one-page case study", n:"Use the template in lesson 20", tag:"Project"}
-  ]},
- {id:"p5", title:"Alongside · Python & SQL basics",
-  goal:"Read code and query data — not engineer pipelines. About 1–2 hours a week.",
-  concepts:"Keep SQL + Python basics · drop Linux and data engineering courses",
-  items:[
-   {lesson:"l17"},{lesson:"l18"},
-   {t:"Databases and SQL for Data Science with Python", u:"https://www.coursera.org/learn/sql-data-science", n:"IBM · focus on SELECT, filters, GROUP BY, joins", tag:"Course", cost:"Free to audit"},
-   {t:"Python for Data Science, AI & Development (modules 1–3)", u:"https://www.coursera.org/learn/python-for-applied-data-science-ai", n:"IBM · data types, lists, dictionaries, loops", tag:"Course", cost:"Free to audit"},
-   {t:"Finish Digital Transformation Using AI/ML with Google Cloud", n:"Already in your Coursera app · business-focused warm-up for the Google exam", tag:"Course", cost:"Free to audit"}
-  ]},
- {id:"p6", title:"After · Certify and package your proof",
-  goal:"Turn the learning into a credential and client-ready case studies.",
-  concepts:"Google Generative AI Leader ($99, 90 min) · executive program later",
-  items:[
-   {lesson:"l19"},{lesson:"l20"},
-   {t:"Generative AI Leader learning path (5 courses)", u:"https://www.skills.google/paths/1951", n:"Google Skills", tag:"Course", cost:"Free"},
-   {t:"Book and pass the Generative AI Leader exam", u:"https://cloud.google.com/blog/topics/training-certifications/new-google-cloud-certification-in-generative-ai/", n:"$99 · 90 minutes · ask whether PIXL is a Google Cloud partner for a free voucher", tag:"Cert", cost:"Paid"},
-   {t:"Package 2–3 case studies (Atlas, Meta ads agent, RAG demo)", n:"Before-and-after numbers on one page each", tag:"Project"},
-   {t:"Update LinkedIn headline, certifications, featured case", tag:"Project"},
-   {t:"MIT xPRO AI for Senior Executives", u:"https://xpro.mit.edu/courses/course-v1:xPRO+AISE+R1/", n:"6–7 months, blended · $27,000", tag:"Optional", cost:"Paid"},
-   {t:"Stanford GSB executive education AI programs", u:"https://www.gsb.stanford.edu/index.php/node/631266", n:"Includes Digital Transformation: Leading Organizational Change in the Age of AI", tag:"Optional", cost:"Paid"}
-  ]}
-];
-PHASES.forEach(p => p.items = p.items.map(it => it.lesson ? {lesson: it.lesson, t: LESSONS[it.lesson].title, n: LESSONS[it.lesson].mins + " min read · written by Claude", tag:"Lesson", cost:"Free"} : it));
-
-const KEY = "ai-learning-tracker-v1";
-let state = {}, open = {};
-try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); state = s.done || {}; open = s.open || {}; } catch(e) {}
-function save(){ try { localStorage.setItem(KEY, JSON.stringify({done:state, open})); } catch(e) {} }
-
-const list = document.getElementById("list");
-function render(){
-  list.innerHTML = "";
-  PHASES.forEach((p, pi) => {
-    const sec = document.createElement("section");
-    const done = p.items.filter((_, i) => state[p.id+"-"+i]).length;
-    const isOpen = open[p.id] ?? (pi === firstOpenPhase());
-    if (!isOpen) sec.className = "closed";
-    sec.innerHTML = `<header><h2>${p.title}</h2><span class="meta">${done}/${p.items.length} ${isOpen ? "▾" : "▸"}</span></header>
-      <div class="body"><p class="goal">${p.goal}</p><p class="concepts">${p.concepts}</p></div>`;
-    sec.querySelector("header").onclick = () => { open[p.id] = !isOpen; save(); render(); };
-    const body = sec.querySelector(".body");
-    p.items.forEach((it, i) => {
-      const k = p.id+"-"+i;
-      const lab = document.createElement("label"); lab.className = "item";
-      const title = it.lesson ? `<a href="#" data-lesson="${it.lesson}">${it.t}</a>` : it.u ? `<a href="${it.u}" target="_blank" rel="noopener">${it.t}</a>` : it.t;
-      const cost = it.cost ? `<span class="cost ${it.cost === "Paid" ? "paid" : it.cost === "Free" ? "free" : "audit"}">${it.cost}</span>` : "";
-      lab.innerHTML = `<input type="checkbox" ${state[k] ? "checked" : ""}><div><div class="it-title">${title}<span class="tag${it.lesson ? " lesson" : ""}">${it.tag}</span>${cost}</div>${it.n ? `<div class="it-note">${it.n}</div>` : ""}</div>`;
-      if (it.lesson) lab.querySelector("a").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); openLesson(it.lesson, k); });
-      lab.querySelector("input").onchange = e => { state[k] = e.target.checked; save(); render(); };
-      lab.querySelector("a")?.addEventListener("click", e => e.stopPropagation());
-      body.appendChild(lab);
-    });
-    list.appendChild(sec);
-  });
-  summary();
-}
-function firstOpenPhase(){
-  const i = PHASES.findIndex(p => p.items.some((_, j) => !state[p.id+"-"+j]));
-  return i === -1 ? 0 : i;
-}
-function summary(){
-  let total = 0, done = 0, next = null;
-  const chips = document.getElementById("chips"); chips.innerHTML = "";
-  PHASES.forEach(p => {
-    const d = p.items.filter((_, i) => state[p.id+"-"+i]).length;
-    total += p.items.length; done += d;
-    if (!next) { const j = p.items.findIndex((_, i) => !state[p.id+"-"+i]); if (j > -1) next = p.items[j].t; }
-    const c = document.createElement("span"); c.className = "chip" + (d === p.items.length ? " full" : "");
-    c.textContent = p.title.split(" · ")[0] + ` ${d}/${p.items.length}`; chips.appendChild(c);
-  });
-  const pct = total ? Math.round(done / total * 100) : 0;
-  document.getElementById("pct").textContent = pct + "%";
-  document.getElementById("count").textContent = `${done} of ${total} done`;
-  document.getElementById("barfill").style.width = pct + "%";
-  document.getElementById("next").textContent = next ? "Next: " + next : "All done";
-}
-document.getElementById("reset").onclick = () => { if (confirm("Clear all progress?")) { state = {}; save(); render(); } };
-
-const modal = document.getElementById("modal");
-function openLesson(id, key){
-  const L = LESSONS[id];
-  document.getElementById("m-title").textContent = "Lesson " + id.slice(1) + " · " + L.title;
-  document.getElementById("m-meta").textContent = L.mins + " min read · written by Claude";
-  document.getElementById("m-body").innerHTML = L.html +
-    "<h4>Self-check</h4>" + L.check.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
-  const btn = document.getElementById("m-done");
-  btn.textContent = state[key] ? "Done ✓" : "Mark lesson as done";
-  btn.onclick = () => { state[key] = true; save(); render(); closeLesson(); };
-  modal.classList.add("show"); document.body.style.overflow = "hidden";
-  document.getElementById("m-scroll").scrollTop = 0;
-}
-function closeLesson(){ modal.classList.remove("show"); document.body.style.overflow = ""; }
-document.getElementById("m-close").onclick = closeLesson;
-modal.addEventListener("click", e => { if (e.target === modal) closeLesson(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeLesson(); });
-render();
-</script>
+<script src="theory.js"></script>
+<script src="practice.js"></script>
+<script src="course.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
